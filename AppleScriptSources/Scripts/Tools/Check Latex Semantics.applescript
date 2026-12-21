@@ -118,10 +118,10 @@ on ChkteX()
 
 				set name_of_file to text item 4 of err as string
 
-				set file_path to (texFileDir & "/" & name_of_file)
+				set resolved_file_path to (texFileDir & "/" & name_of_file)
 
 				-- The following breaks if we let BBEdit do it?!
-				tell me to set the current_file to POSIX file file_path
+				tell me to set the current_file to POSIX file resolved_file_path
 
 				set error_string_length to length of (text item 6 of err as string)
 
@@ -138,7 +138,7 @@ on ChkteX()
 					set line_offset to (characterOffset of line line_num of the active document of text window 1)
 				else
 					tell me
-						set line_offset to ((do shell script "head -n " & (line_num - 1) & " " & file_path & " | wc -m") as integer) + 1
+						set line_offset to ((do shell script "head -n " & (line_num - 1) & " " & resolved_file_path & " | wc -m") as integer) + 1
 					end tell
 				end if
 

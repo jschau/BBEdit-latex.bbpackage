@@ -14,7 +14,7 @@ if [ "$1" = "-h" ] || [ "$1" = "--help" ]; then
 fi
 
 # go to directory containing this script
-cd $( dirname "${BASH_SOURCE[0]}" )
+cd "$( dirname "${BASH_SOURCE[0]}" )" || error_exit "Error: Unable to enter package directory"
 cd AppleScriptSources || error_exit "Error: Unable to find AppleScriptSources directory"
 
 # Check for tex location
